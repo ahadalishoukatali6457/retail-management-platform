@@ -5,7 +5,7 @@ POS counter share **one database, one product catalog and one inventory**.
 Built with Node.js, TypeScript, Next.js and PostgreSQL. Currency is PKR and the
 interface works in English (LTR) and Urdu (RTL).
 
-**Live demo:** _add your deployed link here_
+**Live demo:** https://retail-management-platform.onrender.com
 
 **Demo accounts** (after seeding):
 
