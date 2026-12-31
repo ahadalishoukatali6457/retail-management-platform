@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Whole Wheat Flour">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d97706"/><stop offset="1" stop-color="#92400e"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="690" cy="70" r="170" fill="rgba(255,255,255,.14)"/>
+  <circle cx="80" cy="540" r="150" fill="rgba(0,0,0,.12)"/>
+  <g transform="translate(0,-28)"><path fill="rgba(255,255,255,.92)" d="M330 150h140l28 70c34 34 52 82 52 140 0 88-64 140-150 140S250 448 250 360c0-58 18-106 52-140z"/><rect x="322" y="128" width="156" height="42" rx="18" fill="rgba(255,255,255,.65)"/><circle cx="400" cy="350" r="62" fill="rgba(0,0,0,.14)"/><path stroke="rgba(255,255,255,.92)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M400 310v80M368 330c22 8 42 8 64 0M368 370c22-8 42-8 64 0"/></g>
+  <text x="400" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Whole Wheat Flour</text>
+  <text x="400" y="582" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="rgba(255,255,255,.85)">Ahad Foods · 10 kg · Ahad Ali Retail</text>
+</svg>

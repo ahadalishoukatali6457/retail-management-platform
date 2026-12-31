@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Laundry Detergent">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#155e75"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="690" cy="70" r="170" fill="rgba(255,255,255,.14)"/>
+  <circle cx="80" cy="540" r="150" fill="rgba(0,0,0,.12)"/>
+  <g transform="translate(0,-28)"><path fill="rgba(255,255,255,.92)" d="M268 196h264l28 322H240z"/><rect x="300" y="128" width="200" height="58" rx="16" fill="rgba(255,255,255,.7)"/><circle cx="400" cy="348" r="72" fill="rgba(0,0,0,.15)"/><path stroke="rgba(255,255,255,.92)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M348 348c34-40 70-40 104 0M348 392c34-28 70-28 104 0"/></g>
+  <text x="400" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Laundry Detergent</text>
+  <text x="400" y="582" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="rgba(255,255,255,.85)">CleanPlus · 2 kg · Ahad Ali Retail</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Fast Charging Cable">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="690" cy="70" r="170" fill="rgba(255,255,255,.14)"/>
+  <circle cx="80" cy="540" r="150" fill="rgba(0,0,0,.12)"/>
+  <g transform="translate(0,-28)"><path stroke="rgba(255,255,255,.92)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M250 470c110-150 190 40 300-110"/><rect x="196" y="438" width="92" height="58" rx="16" fill="rgba(255,255,255,.92)" transform="rotate(-38 242 467)"/><rect x="512" y="300" width="92" height="58" rx="16" fill="rgba(255,255,255,.92)" transform="rotate(-38 558 329)"/><path stroke="rgba(255,255,255,.92)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M584 286l44-44"/></g>
+  <text x="400" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Fast Charging Cable</text>
+  <text x="400" y="582" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="rgba(255,255,255,.85)">ChargeX · Type-C · Ahad Ali Retail</text>
+</svg>

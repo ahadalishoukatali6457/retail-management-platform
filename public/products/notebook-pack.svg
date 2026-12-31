@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Notebook Pack">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="690" cy="70" r="170" fill="rgba(255,255,255,.14)"/>
+  <circle cx="80" cy="540" r="150" fill="rgba(0,0,0,.12)"/>
+  <g transform="translate(0,-28)"><rect x="262" y="116" width="276" height="400" rx="24" fill="rgba(255,255,255,.92)"/><rect x="262" y="116" width="52" height="400" fill="rgba(0,0,0,.16)"/><path stroke="rgba(255,255,255,.92)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M352 216h132M352 286h132M352 356h96"/></g>
+  <text x="400" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#ffffff">Notebook Pack</text>
+  <text x="400" y="582" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="rgba(255,255,255,.85)">WriteWell · Pack of 6 · Ahad Ali Retail</text>
+</svg>
