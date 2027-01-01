@@ -81,8 +81,8 @@ export const dictionary = {
     barcodeLabels: "Barcode labels", printLabels: "Print labels",
     offlinePosQueue: "Offline POS queue", syncNow: "Sync now",
     pendingSync: "Pending synchronization",
-    heroTitle: "Everything your shop needs, in one place",
-    heroText: "Shop online, sell at the counter, and keep one shared inventory for both.",
+    heroTitle: "Grocery, electronics and everyday items, delivered to your door",
+    heroText: "Order online and pay cash on delivery. The prices and stock you see here are the same as in our shop, because both run on one shared inventory.",
     shopNow: "Shop now", openPos: "Open POS", viewDashboard: "View dashboard",
   },
   ur: {
@@ -165,8 +165,8 @@ export const dictionary = {
     barcodeLabels: "بارکوڈ لیبلز", printLabels: "لیبلز چھاپیں",
     offlinePosQueue: "آف لائن POS قطار", syncNow: "ابھی ہم آہنگ کریں",
     pendingSync: "ہم آہنگی باقی ہے",
-    heroTitle: "آپ کی دکان کی ہر ضرورت، ایک ہی جگہ",
-    heroText: "آن لائن خریداری کریں، کاؤنٹر پر فروخت کریں، اور دونوں کے لیے ایک ہی انوینٹری رکھیں۔",
+    heroTitle: "راشن، الیکٹرانکس اور روزمرہ کی چیزیں، آپ کے گھر تک",
+    heroText: "آن لائن آرڈر کریں اور ڈیلیوری پر نقد ادا کریں۔ یہاں کی قیمتیں اور اسٹاک وہی ہے جو دکان پر ہے، کیونکہ دونوں ایک ہی انوینٹری پر چلتے ہیں۔",
     shopNow: "ابھی خریدیں", openPos: "POS کھولیں", viewDashboard: "ڈیش بورڈ دیکھیں",
   },
 } as const;
