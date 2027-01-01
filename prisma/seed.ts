@@ -29,13 +29,13 @@ async function main() {
 
   await prisma.shopSettings.upsert({
     where: { id: "main" },
-    update: { phone: "", email: null },
+    update: { phone: "", email: null, whatsappNumber: "923443287538" },
     create: {
       id: "main",
       shopNameEn: "Ahad Ali Retail",
       shopNameUr: "احد علی ریٹیل",
       phone: "",
-      whatsappNumber: "923001234567",
+      whatsappNumber: "923443287538",
       email: null,
       addressEn: "Main Bazaar Road, Lahore, Pakistan",
       addressUr: "مین بازار روڈ، لاہور، پاکستان",
@@ -87,7 +87,7 @@ async function main() {
     ["Women Lawn Suit", "خواتین لان سوٹ", "women-lawn-suit", "CLT-LWN-202", "8964003002025", "GulStyle", "clothing", true, "Unstitched", 2100, 3499, 2999, 28, 5],
     ["Fast Charging Cable", "فاسٹ چارجنگ کیبل", "fast-charging-cable", "MOB-CBL-301", "8964004003014", "ChargeX", "mobile-accessories", true, "Type-C / 1m", 320, 650, 549, 90, 15],
     ["Phone Case", "فون کور", "phone-case", "MOB-CSE-302", "8964004003021", "GuardPro", "mobile-accessories", false, "Clear", 250, 550, null, 70, 10],
-    ["Herbal Shampoo", "ہربل شیمپو", "herbal-shampoo", "COS-SHM-401", "8964005004017", "NatureCare", "cosmetics", false, "400 ml", 420, 699, 629, 40, 8],
+    ["Herbal Shampoo", "ہربل شیمپو", "herbal-shampoo", "COS-SHM-401", "8964005004017", "NatureCare", "cosmetics", false, "500 ml", 420, 699, 629, 40, 8],
     ["Non-stick Frying Pan", "نان اسٹک فرائنگ پین", "nonstick-frying-pan", "HOM-PAN-501", "8964006005010", "KitchenKing", "home-kitchen", true, "28 cm", 1650, 2499, 2199, 22, 5],
     ["Notebook Pack", "نوٹ بک پیک", "notebook-pack", "STN-NTB-601", "8964007006013", "WriteWell", "stationery", false, "Pack of 6", 480, 750, null, 65, 10],
     ["Laundry Detergent", "کپڑے دھونے کا پاؤڈر", "laundry-detergent", "HOU-DET-701", "8964008007016", "CleanPlus", "household", true, "2 kg", 690, 920, 849, 55, 10],
@@ -111,7 +111,7 @@ async function main() {
     productIds[slug] = product.id;
     const variant = await prisma.productVariant.upsert({
       where: { sku: `${sku}-V1` },
-      update: { costPrice: cost, sellingPrice: price, discountPrice: discount },
+      update: { nameEn: variantName, nameUr: variantName, costPrice: cost, sellingPrice: price, discountPrice: discount },
       create: {
         productId: product.id,
         nameEn: variantName,
