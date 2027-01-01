@@ -677,14 +677,6 @@ export function PlatformApp() {
                     <strong>{shopName}</strong>
                     <p className="mt-1 text-sm text-slate-500">{locale === "ur" ? settings.addressUr : settings.addressEn}</p>
                   </div>
-                  {settings.whatsappNumber ? (
-                    <div className="text-sm">
-                      <strong>{t("contactUs")}</strong>
-                      <p className="mt-1 text-slate-500" dir="ltr">
-                        WhatsApp: 0{settings.whatsappNumber.slice(2, 5)} {settings.whatsappNumber.slice(5)}
-                      </p>
-                    </div>
-                  ) : null}
                   <div className="text-sm">
                     <strong>{t("returnPolicy")}</strong>
                     <p className="mt-1 text-slate-500">{locale === "ur" ? settings.returnPolicyUr : settings.returnPolicyEn}</p>
