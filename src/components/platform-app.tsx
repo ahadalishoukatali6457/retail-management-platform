@@ -322,7 +322,7 @@ export function PlatformApp() {
               </div>
             )}
             {discountPct > 0 ? (
-              <span className="absolute start-3 top-3 rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow-sm">
+              <span dir="ltr" className="absolute start-3 top-3 rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow-sm">
                 -{discountPct}%
               </span>
             ) : null}
@@ -547,13 +547,15 @@ export function PlatformApp() {
                         {t("openPos")}
                       </Button>
                     ) : null}
-                    <a
-                      className="inline-flex h-11 items-center rounded-xl bg-emerald-600 px-6 text-sm font-semibold text-white transition hover:bg-emerald-500"
-                      target="_blank" rel="noreferrer"
-                      href={`https://wa.me/${settings.whatsappNumber || "923001234567"}`}
-                    >
-                      WhatsApp
-                    </a>
+                    {settings.whatsappNumber ? (
+                      <a
+                        className="inline-flex h-11 items-center rounded-xl bg-emerald-600 px-6 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                        target="_blank" rel="noreferrer"
+                        href={`https://wa.me/${settings.whatsappNumber}`}
+                      >
+                        WhatsApp
+                      </a>
+                    ) : null}
                   </div>
                   <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-100">
                     <li className="flex items-center gap-2">
@@ -675,9 +677,14 @@ export function PlatformApp() {
                     <strong>{shopName}</strong>
                     <p className="mt-1 text-sm text-slate-500">{locale === "ur" ? settings.addressUr : settings.addressEn}</p>
                   </div>
-                  <div className="text-sm">
-                    <strong>{t("contactUs")}</strong>
-                  </div>
+                  {settings.whatsappNumber ? (
+                    <div className="text-sm">
+                      <strong>{t("contactUs")}</strong>
+                      <p className="mt-1 text-slate-500" dir="ltr">
+                        WhatsApp: 0{settings.whatsappNumber.slice(2, 5)} {settings.whatsappNumber.slice(5)}
+                      </p>
+                    </div>
+                  ) : null}
                   <div className="text-sm">
                     <strong>{t("returnPolicy")}</strong>
                     <p className="mt-1 text-slate-500">{locale === "ur" ? settings.returnPolicyUr : settings.returnPolicyEn}</p>
@@ -891,13 +898,15 @@ export function PlatformApp() {
             <p className="text-4xl font-bold text-emerald-600">✓</p>
             <p>{t("orderNumber")}: <strong>{orderConfirmation.orderNumber}</strong></p>
             <p>{t("total")}: <strong>{money(orderConfirmation.total, locale)}</strong></p>
-            <a
-              className="inline-flex h-10 items-center rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white"
-              target="_blank" rel="noreferrer"
-              href={`https://wa.me/${settings.whatsappNumber || "923001234567"}?text=${encodeURIComponent(`Assalam-o-Alaikum, I placed order ${orderConfirmation.orderNumber}.`)}`}
-            >
-              WhatsApp
-            </a>
+            {settings.whatsappNumber ? (
+              <a
+                className="inline-flex h-10 items-center rounded-xl bg-emerald-600 px-4 text-sm font-semibold text-white"
+                target="_blank" rel="noreferrer"
+                href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(`Assalam-o-Alaikum, I placed order ${orderConfirmation.orderNumber}.`)}`}
+              >
+                WhatsApp
+              </a>
+            ) : null}
           </div>
         </Modal>
       ) : null}
