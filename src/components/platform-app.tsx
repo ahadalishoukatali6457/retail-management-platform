@@ -209,12 +209,17 @@ export function PlatformApp() {
     return rows;
   }, [products, search, categoryId, maxPrice, onlyAvailable, sort]);
 
-  const topNames = new Set((data?.staff?.dashboard?.topProducts ?? []).map((p: AnyRecord) => p.name));
+  // Featured first, then the rest as "latest" — a product never repeats
+  // across the two storefront sections.
+  const featuredRows = products.filter((p) => p.isFeatured).slice(0, 8);
+  const featuredIds = new Set(featuredRows.map((p) => p.id));
+  const latestRows = [...products]
+    .filter((p) => !featuredIds.has(p.id))
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    .slice(0, 8);
   const sections = [
-    { title: t("featuredProducts"), rows: products.filter((p) => p.isFeatured) },
-    { title: t("latestProducts"), rows: [...products].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt))) },
-    { title: t("bestSelling"), rows: products.filter((p) => topNames.has(p.nameEn)) },
-    { title: t("discounted"), rows: products.filter((p) => p.variants.some((v: AnyRecord) => v.discountPrice)) },
+    { title: t("featuredProducts"), rows: featuredRows },
+    { title: t("latestProducts"), rows: latestRows },
   ].filter((section) => section.rows.length);
 
   const loginForm = useForm<z.infer<typeof loginSchema>>({
@@ -288,8 +293,11 @@ export function PlatformApp() {
     const variant = product.variants[0];
     if (!variant) return null;
     const stock = product.variants.reduce((sum: number, v: AnyRecord) => sum + available(v), 0);
+    const discountPct = variant.discountPrice && Number(variant.sellingPrice) > 0
+      ? Math.round((1 - Number(variant.discountPrice) / Number(variant.sellingPrice)) * 100)
+      : 0;
     return (
-      <Card className="overflow-hidden">
+      <Card className="group overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-lg">
         <button
           type="button"
           className="block w-full text-start"
@@ -299,27 +307,48 @@ export function PlatformApp() {
             setDetailQty(1);
           }}
         >
-          <div className="flex h-44 items-center justify-center bg-slate-100 text-5xl font-bold text-indigo-600 dark:bg-slate-800">
+          <div className="relative aspect-[4/3] overflow-hidden bg-white">
             {product.images?.[0] ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={product.images[0]} alt={productName(product, locale)} className="h-full w-full object-cover" />
-            ) : productName(product, locale).slice(0, 1)}
+              <img
+                src={product.images[0]}
+                alt={productName(product, locale)}
+                loading="lazy"
+                className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+              />
+            ) : (
+              <div className="grid h-full place-items-center bg-slate-100 text-5xl font-bold text-indigo-600 dark:bg-slate-800">
+                {productName(product, locale).slice(0, 1)}
+              </div>
+            )}
+            {discountPct > 0 ? (
+              <span className="absolute start-3 top-3 rounded-full bg-red-600 px-2.5 py-1 text-xs font-bold text-white shadow-sm">
+                -{discountPct}%
+              </span>
+            ) : null}
+            {stock <= 0 ? (
+              <span className="absolute inset-x-0 bottom-0 bg-slate-950/70 py-1.5 text-center text-xs font-semibold text-white">
+                {t("outOfStock")}
+              </span>
+            ) : null}
           </div>
           <div className="p-4">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <p className="text-xs font-medium text-slate-500">
+              {product.brand ? `${product.brand} · ` : ""}
               {locale === "ur" ? product.category.nameUr : product.category.nameEn}
             </p>
-            <h3 className="mt-1 font-bold">{productName(product, locale)}</h3>
-            <p className="mt-1 text-sm text-slate-500">{variantName(variant, locale)} · {product.sku}</p>
-            <div className="mt-3 flex items-center gap-2">
-              <strong className="text-lg">{money(variantPrice(variant), locale)}</strong>
+            <h3 className="mt-1 line-clamp-1 font-bold">{productName(product, locale)}</h3>
+            <p className="mt-0.5 text-sm text-slate-500">{variantName(variant, locale)}</p>
+            <div className="mt-2.5 flex flex-wrap items-baseline gap-x-2">
+              <strong className="text-lg text-slate-900 dark:text-white">{money(variantPrice(variant), locale)}</strong>
               {variant.discountPrice ? (
                 <span className="text-sm text-slate-400 line-through">{money(variant.sellingPrice, locale)}</span>
               ) : null}
             </div>
-            <Badge className={stock > 0 ? "mt-3 bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "mt-3 bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300"}>
+            <p className={`mt-1.5 flex items-center gap-1.5 text-xs font-medium ${stock > 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400"}`}>
+              <span className={`h-1.5 w-1.5 rounded-full ${stock > 0 ? "bg-emerald-500" : "bg-red-500"}`} />
               {stock > 0 ? `${stock} ${t("inStock")}` : t("outOfStock")}
-            </Badge>
+            </p>
           </div>
         </button>
         <div className="flex gap-2 px-4 pb-4">
@@ -483,51 +512,88 @@ export function PlatformApp() {
               <Badge className="mt-2">{user.role}</Badge>
             </Card>
           ) : (
-            <Card className="mt-5 p-4 text-sm">
-              <strong>{t("demoAccounts")}</strong>
-              <p className="mt-1 text-slate-500">admin@ahadali.pk / admin12345</p>
-              <p className="text-slate-500">cashier@ahadali.pk / staff12345</p>
-            </Card>
+            <details className="mt-5 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900">
+              <summary className="cursor-pointer font-semibold text-slate-600 dark:text-slate-300">
+                {t("demoAccounts")}
+              </summary>
+              <p className="mt-2 text-slate-500" dir="ltr">admin@ahadali.pk / admin12345</p>
+              <p className="text-slate-500" dir="ltr">cashier@ahadali.pk / staff12345</p>
+            </details>
           )}
         </aside>
 
         <main className="min-w-0 flex-1 px-4 py-6 lg:px-7">
           {view === "store" ? (
             <div className="space-y-10">
-              <section className="overflow-hidden rounded-3xl bg-indigo-700 px-6 py-10 text-white sm:px-10">
-                <p className="text-sm font-semibold uppercase tracking-widest text-indigo-200">{shopName}</p>
-                <h1 className="mt-3 max-w-3xl text-4xl font-bold sm:text-5xl">{t("heroTitle")}</h1>
-                <p className="mt-4 max-w-2xl text-indigo-100">{t("heroText")}</p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Button size="lg" className="bg-white text-indigo-700 hover:bg-indigo-50" onClick={() =>
-                    document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" })}>
-                    {t("shopNow")}
-                  </Button>
-                  {staff ? (
-                    <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" onClick={() => setView("pos")}>
-                      {t("openPos")}
+              <section className="relative overflow-hidden rounded-3xl bg-slate-950 text-white shadow-sm">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/hero-store.jpg"
+                  alt=""
+                  className="absolute inset-0 h-full w-full object-cover opacity-45"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/55 to-transparent rtl:bg-gradient-to-l" />
+                <div className="relative px-6 py-12 sm:px-10 sm:py-16">
+                  <p className="text-sm font-semibold uppercase tracking-widest text-indigo-200">{shopName}</p>
+                  <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-tight sm:text-5xl">{t("heroTitle")}</h1>
+                  <p className="mt-4 max-w-xl text-slate-200">{t("heroText")}</p>
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <Button size="lg" className="bg-white text-slate-950 hover:bg-slate-100" onClick={() =>
+                      document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" })}>
+                      {t("shopNow")}
                     </Button>
-                  ) : null}
-                  <a
-                    className="inline-flex h-11 items-center rounded-xl bg-emerald-600 px-6 text-sm font-semibold text-white"
-                    target="_blank" rel="noreferrer"
-                    href={`https://wa.me/${settings.whatsappNumber || "923001234567"}`}
-                  >
-                    WhatsApp
-                  </a>
-                </div>
-                {(data.banners ?? []).map((banner: AnyRecord) => (
-                  <div key={banner.id} className="mt-6 rounded-2xl bg-white/10 p-4">
-                    <strong>{locale === "ur" ? banner.titleUr : banner.titleEn}</strong>
-                    <p className="text-sm text-indigo-100">{locale === "ur" ? banner.subtitleUr : banner.subtitleEn}</p>
+                    {staff ? (
+                      <Button size="lg" variant="outline" className="border-white/50 text-white hover:bg-white/10" onClick={() => setView("pos")}>
+                        {t("openPos")}
+                      </Button>
+                    ) : null}
+                    <a
+                      className="inline-flex h-11 items-center rounded-xl bg-emerald-600 px-6 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                      target="_blank" rel="noreferrer"
+                      href={`https://wa.me/${settings.whatsappNumber || "923001234567"}`}
+                    >
+                      WhatsApp
+                    </a>
                   </div>
-                ))}
+                  <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-slate-100">
+                    <li className="flex items-center gap-2">
+                      <Wallet className="h-4 w-4 text-emerald-300" /> {t("cashOnDelivery")}
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Truck className="h-4 w-4 text-emerald-300" />
+                      {t("freeDeliveryAbove")} {money(Number(settings.freeDeliveryAbove ?? 5000), locale)}
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Store className="h-4 w-4 text-emerald-300" />
+                      {locale === "ur" ? "آن لائن اور دکان، ایک ہی اسٹاک" : "Same stock online and in store"}
+                    </li>
+                  </ul>
+                  {(data.banners ?? []).map((banner: AnyRecord) => (
+                    <div key={banner.id} className="mt-6 max-w-xl rounded-2xl bg-white/10 p-4 backdrop-blur">
+                      <strong>{locale === "ur" ? banner.titleUr : banner.titleEn}</strong>
+                      <p className="text-sm text-slate-200">{locale === "ur" ? banner.subtitleUr : banner.subtitleEn}</p>
+                    </div>
+                  ))}
+                </div>
               </section>
 
-              <section>
-                <h2 className="mb-4 text-2xl font-bold">{t("featuredCategories")}</h2>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {categories.filter((c) => c.isFeatured).map((category) => (
+              <section aria-label={t("featuredCategories")}>
+                <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategoryId("");
+                      document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                      !categoryId
+                        ? "border-indigo-600 bg-indigo-600 text-white"
+                        : "border-slate-200 bg-white hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900"
+                    }`}
+                  >
+                    {t("allCategories")}
+                  </button>
+                  {categories.map((category) => (
                     <button
                       key={category.id}
                       type="button"
@@ -535,22 +601,26 @@ export function PlatformApp() {
                         setCategoryId(category.id);
                         document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="rounded-2xl border border-slate-200 bg-white p-5 text-start shadow-sm transition hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900"
+                      className={`shrink-0 rounded-full border px-4 py-2 text-sm font-semibold transition ${
+                        categoryId === category.id
+                          ? "border-indigo-600 bg-indigo-600 text-white"
+                          : "border-slate-200 bg-white hover:border-indigo-400 dark:border-slate-800 dark:bg-slate-900"
+                      }`}
                     >
-                      <strong>{locale === "ur" ? category.nameUr : category.nameEn}</strong>
-                      <span className="mt-1 block text-sm text-slate-500">
-                        {products.filter((p) => p.categoryId === category.id).length} {t("products")}
+                      {locale === "ur" ? category.nameUr : category.nameEn}
+                      <span className="ms-1.5 text-xs opacity-70">
+                        {products.filter((p) => p.categoryId === category.id).length}
                       </span>
                     </button>
                   ))}
                 </div>
               </section>
 
-              {sections.slice(0, 2).map((section) => (
+              {sections.map((section) => (
                 <section key={section.title}>
                   <h2 className="mb-4 text-2xl font-bold">{section.title}</h2>
                   <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    {section.rows.slice(0, 4).map((product) => (
+                    {section.rows.map((product) => (
                       <ProductCard key={product.id} product={product} />
                     ))}
                   </div>
@@ -599,17 +669,6 @@ export function PlatformApp() {
                 ) : <EmptyState text={t("noData")} />}
               </section>
 
-              {sections.slice(2).map((section) => (
-                <section key={section.title}>
-                  <h2 className="mb-4 text-2xl font-bold">{section.title}</h2>
-                  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    {section.rows.slice(0, 4).map((product) => (
-                      <ProductCard key={product.id} product={product} />
-                    ))}
-                  </div>
-                </section>
-              ))}
-
               <footer className="rounded-3xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
                 <div className="grid gap-5 sm:grid-cols-3">
                   <div>
@@ -618,8 +677,6 @@ export function PlatformApp() {
                   </div>
                   <div className="text-sm">
                     <strong>{t("contactUs")}</strong>
-                    <p className="mt-1 text-slate-500" dir="ltr">{settings.phone}</p>
-                    <p className="text-slate-500">{settings.email}</p>
                   </div>
                   <div className="text-sm">
                     <strong>{t("returnPolicy")}</strong>
