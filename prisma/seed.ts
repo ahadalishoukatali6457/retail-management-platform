@@ -29,14 +29,14 @@ async function main() {
 
   await prisma.shopSettings.upsert({
     where: { id: "main" },
-    update: {},
+    update: { phone: "", email: null },
     create: {
       id: "main",
       shopNameEn: "Ahad Ali Retail",
       shopNameUr: "احد علی ریٹیل",
-      phone: "0300-1234567",
+      phone: "",
       whatsappNumber: "923001234567",
-      email: "shop@ahadali.pk",
+      email: null,
       addressEn: "Main Bazaar Road, Lahore, Pakistan",
       addressUr: "مین بازار روڈ، لاہور، پاکستان",
       cityDeliveryFees: { Lahore: 200, Karachi: 350, Islamabad: 300 },
@@ -99,13 +99,13 @@ async function main() {
   for (const [nameEn, nameUr, slug, sku, barcode, brand, categorySlug, isFeatured, variantName, cost, price, discount, stock, min] of productData) {
     const product = await prisma.product.upsert({
       where: { slug },
-      update: { nameEn, nameUr, brand, isFeatured, status: "ACTIVE", images: [`/products/${slug}.svg`] },
+      update: { nameEn, nameUr, brand, isFeatured, status: "ACTIVE", images: [`/products/${slug}.jpg`] },
       create: {
         nameEn, nameUr, slug, sku, barcode, brand, isFeatured,
         categoryId: categories[categorySlug],
         descriptionEn: `${nameEn} available at Ahad Ali Retail with same shared stock for online and counter sales.`,
         descriptionUr: `${nameUr} احد علی ریٹیل پر دستیاب ہے۔ آن لائن اور کاؤنٹر فروخت کے لیے ایک ہی اسٹاک استعمال ہوتا ہے۔`,
-        images: [`/products/${slug}.svg`],
+        images: [`/products/${slug}.jpg`],
       },
     });
     productIds[slug] = product.id;
