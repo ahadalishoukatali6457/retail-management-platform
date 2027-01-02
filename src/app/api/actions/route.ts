@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { getCurrentUser, hashPassword } from "@/lib/auth";
+import { getCurrentUser, hashPassword, verifyPassword } from "@/lib/auth";
 import { hasPermission, type Permission } from "@/lib/permissions";
 import {
   availableStock,
@@ -400,6 +400,24 @@ export async function POST(request: Request) {
     let result: unknown;
 
     switch (type) {
+      case "changePassword": {
+        if (!user) throw new ActionError("Please log in first.", 401);
+        const currentPassword = String(payload.currentPassword || "");
+        const newPassword = String(payload.newPassword || "");
+        const dbUser = await prisma.user.findUniqueOrThrow({ where: { id: user.id } });
+        if (!(await verifyPassword(currentPassword, dbUser.passwordHash))) {
+          throw new ActionError("Current password is wrong.", 400);
+        }
+        if (newPassword.length < 10 || !/[A-Za-z]/.test(newPassword) || !/\d/.test(newPassword)) {
+          throw new ActionError("New password must be at least 10 characters with a letter and a number.", 400);
+        }
+        await prisma.user.update({
+          where: { id: user.id },
+          data: { passwordHash: await hashPassword(newPassword) },
+        });
+        result = { ok: true };
+        break;
+      }
       case "createOnlineOrder":
         result = await createOrder(user, payload, "ONLINE");
         break;
