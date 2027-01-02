@@ -518,6 +518,7 @@ export function PlatformApp() {
               </summary>
               <p className="mt-2 text-slate-500" dir="ltr">admin@ahadali.pk / admin12345</p>
               <p className="text-slate-500" dir="ltr">cashier@ahadali.pk / staff12345</p>
+              <p className="mt-1 text-slate-500">Demo accounts are view-only.</p>
             </details>
           )}
         </aside>
