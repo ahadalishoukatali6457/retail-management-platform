@@ -27,6 +27,17 @@ async function main() {
     });
   }
 
+  const realAdminEmail = process.env.REAL_ADMIN_EMAIL?.trim().toLowerCase();
+  const realAdminPassword = process.env.REAL_ADMIN_PASSWORD;
+  if (realAdminEmail && realAdminPassword) {
+    const realHash = await bcrypt.hash(realAdminPassword, 12);
+    await prisma.user.upsert({
+      where: { email: realAdminEmail },
+      update: { name: "Ahad Ali", role: Role.SUPER_ADMIN, isActive: true, passwordHash: realHash },
+      create: { name: "Ahad Ali", email: realAdminEmail, role: Role.SUPER_ADMIN, passwordHash: realHash },
+    });
+  }
+
   await prisma.shopSettings.upsert({
     where: { id: "main" },
     update: { phone: "", email: null, whatsappNumber: "923443287538" },
