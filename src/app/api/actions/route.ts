@@ -389,6 +389,14 @@ export async function POST(request: Request) {
     if (!parsed.success) return errorJson("Invalid request.", 400);
     const { type, payload } = parsed.data as { type: string; payload: Payload };
     const user = await getCurrentUser();
+    const DEMO_EMAILS = new Set([
+      "admin@ahadali.pk", "owner@ahadali.pk", "manager@ahadali.pk",
+      "cashier@ahadali.pk", "inventory@ahadali.pk", "orders@ahadali.pk",
+      "delivery@ahadali.pk",
+    ]);
+    if (user && DEMO_EMAILS.has(user.email.toLowerCase())) {
+      return errorJson("This is a demo account. It is view-only, so changes are not allowed.", 403);
+    }
     let result: unknown;
 
     switch (type) {
