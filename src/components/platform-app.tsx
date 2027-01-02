@@ -510,6 +510,40 @@ export function PlatformApp() {
               <strong>{user.name}</strong>
               <p className="text-slate-500">{user.email}</p>
               <Badge className="mt-2">{user.role}</Badge>
+              <details className="mt-3">
+                <summary className="cursor-pointer font-semibold text-slate-600 dark:text-slate-300">
+                  Change password
+                </summary>
+                <form
+                  className="mt-2 grid gap-2"
+                  onSubmit={async (event) => {
+                    event.preventDefault();
+                    const form = event.currentTarget;
+                    const data = new FormData(form);
+                    if (data.get("newPassword") !== data.get("confirmPassword")) {
+                      toast("New passwords do not match.");
+                      return;
+                    }
+                    try {
+                      await runAction("changePassword", {
+                        currentPassword: String(data.get("currentPassword") || ""),
+                        newPassword: String(data.get("newPassword") || ""),
+                      });
+                      form.reset();
+                      toast("Password changed.");
+                    } catch (error) {
+                      toast(error instanceof Error ? error.message : t("error"));
+                    }
+                  }}
+                >
+                  <input name="currentPassword" type="password" required placeholder="Current password" className="h-10 rounded-xl border border-slate-200 px-3 dark:border-slate-700 dark:bg-slate-900" />
+                  <input name="newPassword" type="password" required placeholder="New password (10+ characters, letter + number)" className="h-10 rounded-xl border border-slate-200 px-3 dark:border-slate-700 dark:bg-slate-900" />
+                  <input name="confirmPassword" type="password" required placeholder="Confirm new password" className="h-10 rounded-xl border border-slate-200 px-3 dark:border-slate-700 dark:bg-slate-900" />
+                  <button type="submit" className="h-10 rounded-xl bg-indigo-600 font-semibold text-white">
+                    Change password
+                  </button>
+                </form>
+              </details>
             </Card>
           ) : (
             <details className="mt-5 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-800 dark:bg-slate-900">
