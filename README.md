@@ -7,7 +7,7 @@ interface works in English (LTR) and Urdu (RTL).
 
 **Live demo:** https://retail-management-platform.onrender.com
 
-**Demo accounts** (after seeding):
+**Demo accounts** (after seeding, view-only — changes are blocked server-side):
 
 | Role | Email | Password |
 |---|---|---|
